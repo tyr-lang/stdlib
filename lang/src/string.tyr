@@ -111,7 +111,7 @@ class StringLiteral <: String, ProvidesSolidStringView, reflection.Literal,
    *
    * @note this operator will be removed eventually; likely after adding varargs
    *
-   * @TODO 0.8 add a deprecation property so that this can be removed with 0.9;
+   * @TODO 0.8  add a deprecation property so that this can be removed with 0.9;
    *   it is now simply "with tyr.io.System.out" and "out - v";
    */
   public

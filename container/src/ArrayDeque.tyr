@@ -213,9 +213,9 @@ public class ArrayDeque[T : Type[any]] <: Seq[T] {
    * Calculate a new capacity and replace data by copying all elements to a new
    * array.
    *
-   * @pre length < after
-   * @pre capacity != after
-   * @post capacity == after
+   * @pre  length < after
+   * @pre  capacity != after
+   * @post  capacity == after
    */
   private
   type def resize(this: ArrayDeque[T], after : size_t, length : size_t) : void {
