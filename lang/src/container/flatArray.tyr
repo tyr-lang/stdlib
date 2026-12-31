@@ -3,9 +3,10 @@
  * The array is heap-allocated unless the optimizer chooses stack allocation.
  * This optimization requires a proper call to delete.
  *
- * @note represented as T*
+ * @note
+ *   represented as T*
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public type FlatArray[T : Type[any]] <: observablePointer, reflection.native {
 
@@ -21,15 +22,18 @@ public type FlatArray[T : Type[any]] <: observablePointer, reflection.native {
 
   /**
    * Return the element at the given index (starting at 0).
-   * @note it is the callers obligation to ensure that the index is valid
+   * @note
+   *   it is the callers obligation to ensure that the index is valid
    */
   public def apply(index : index_t) : Ref[T] <: reflection.native;
 
   /**
    * Update the element at the given index with v and return v (starting at 0).
-   * @note it is the callers obligation to ensure that the index is valid
+   * @note
+   *   it is the callers obligation to ensure that the index is valid
    *
-   * @todo should be [S <: T](size_t, S) : S
+   * @todo
+   *   should be [S <: T](size_t, S) : S
    */
   public def update(index : index_t, v : T) : v.type <: reflection.native;
 
@@ -50,11 +54,12 @@ public type FlatArray[T : Type[any]] <: observablePointer, reflection.native {
  * as it is the only useful application, but a very useful one when it comes to
  * generic algorithm implementations.
  *
- * @note llvm won't let us access elements by index if the array is represented
- *       as flat array. Hence, we need CRefs first before can turn the API into
- *       what one would expect it to be.
+ * @note
+ *   llvm won't let us access elements by index if the array is represented
+ *   as flat array. Hence, we need CRefs first before can turn the API into
+ *   what one would expect it to be.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public
 type FlatSizedArray[T : Type[any], Size : size_t] <: any, reflection.native {
@@ -68,8 +73,10 @@ type FlatSizedArray[T : Type[any], Size : size_t] <: any, reflection.native {
 
   /**
    * Return the element at the given index (starting at 0).
-   * @note it is the callers obligation to ensure that the index is valid
-   * @note accessing elements of an array can only be done, if it has an adress
+   * @note
+   *   it is the callers obligation to ensure that the index is valid
+   * @note
+   *   accessing elements of an array can only be done, if it has an adress
    */
    public
    def apply (this : CRef[FlatSizedArray[T, Size]], index : index_t) : CRef[T]
@@ -77,8 +84,10 @@ type FlatSizedArray[T : Type[any], Size : size_t] <: any, reflection.native {
 
   /**
    * Return the element at the given index (starting at 0).
-   * @note it is the callers obligation to ensure that the index is valid
-   * @note accessing elements of an array can only be done, if it has an adress
+   * @note
+   *   it is the callers obligation to ensure that the index is valid
+   * @note
+   *   accessing elements of an array can only be done, if it has an adress
    */
   public
   def apply (this : Ref[FlatSizedArray[T, Size]], index : index_t) : Ref[T]
@@ -86,10 +95,13 @@ type FlatSizedArray[T : Type[any], Size : size_t] <: any, reflection.native {
 
   /**
    * Return the element at the given index (starting at 0).
-   * @note it is the callers obligation to ensure that the index is valid
-   * @note accessing elements of an array can only be done, if it has an adress
+   * @note
+   *   it is the callers obligation to ensure that the index is valid
+   * @note
+   *   accessing elements of an array can only be done, if it has an adress
    *
-   * @todo apply should be (...) : Ref[T]
+   * @todo
+   *   apply should be (...) : Ref[T]
    */
   public
   def update (this : Ref[FlatSizedArray[T, Size]], index : index_t, v : T) : Ref[T]

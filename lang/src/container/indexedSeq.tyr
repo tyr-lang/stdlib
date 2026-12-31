@@ -5,17 +5,20 @@
 public class IndexedSeq[T : Type[_]] <: Seq[T], abstract {
 
   /**
-   * @return the element at the given index
+   * @return
+   *   the element at the given index
    */
   public def apply(index : index_t) : Ref[T];
   /**
    * update the element at the given index
-   * @return v
+   * @return
+   *   v
    */
   public def update(index : index_t, v : T) : T;
 
   /**
-   * @return 0U <= index.unpack && index.unpack < size()
+   * @return
+   *   0U <= index.unpack && index.unpack < size()
    */
   public def isDefined(index : index_t) : bool;
 }

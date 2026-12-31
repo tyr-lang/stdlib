@@ -6,9 +6,13 @@ public class SingleElementIterator[+T : Type[_]] <: Iterator[T] {
   val x : T
   var fresh = true
 
+  /** Wrap argument as iterator. */
   public new(x := x : T);
 
+  /** Allows returning the wrapped element once. */
   override def hasNext = fresh
+
+  /** Returns wrapped element once. */
   override def next {
     fresh = false
     x

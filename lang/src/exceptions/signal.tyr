@@ -3,17 +3,21 @@ with arr := container.FlatSizedArray
 /**
  * This file provides integration with POSIX signal.h.
  *
- * @note  Defining a signal handler for any signal with a default action that
- *  would terminate a program has currently undefined behavior.
+ * @note
+ *   Defining a signal handler for any signal with a default action that
+ *   would terminate a program has currently undefined behavior.
  *
- * @note  Throwing a signal from a handler has currently undefined behavior.
- *  This will likely be narrowed in a future revision.
+ * @note
+ *   Throwing a signal from a handler has currently undefined behavior.
+ *   This will likely be narrowed in a future revision.
  *
- * @note  As of today, SIGILL and SIGSEGV are handeled by tyr.lang and cannot be
- *  changed without changing the semantics of associated implicit exceptions.
+ * @note
+ *   As of today, SIGILL and SIGSEGV are handeled by tyr.lang and cannot be
+ *   changed without changing the semantics of associated implicit exceptions.
  *
- * @note  The current implementation is incomplete. If you need to register
- *  signal handlers, feel free to provide a patch.
+ * @note
+ *   The current implementation is incomplete. If you need to register
+ *   signal handlers, feel free to provide a patch.
  *
  * @see  https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/signal.h.html
  */
@@ -62,8 +66,9 @@ public enum sig <: int {
  * the first int is in fact the sig value. Hence, we must repeat the common
  * parts as header in every type to ensure the correct layout.
  *
- * @note to self: this is actually a good point to review my opposition against
- *  inheritance of flat types
+ * @note
+ *   to self: this is actually a good point to review my opposition against
+ *   inheritance of flat types
  */
 public enum siginfo <: sig {
   if BUS, FPE, ILL, SEGV siginfo_addr

@@ -1,45 +1,62 @@
 /**
  * The truth type
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public type bool <: reflection.native {
+  /** Logical not. */
   public def ! : bool <: reflection.native, operator.precedence[250];
 
+  /** Not equal. */
   public def != (x : bool) : bool <: reflection.native, operator.precedence[80];
+
+  /** Equal. */
   public def == (x : bool) : bool <: reflection.native, operator.precedence[80];
 
+  /** Non-short-circuiting and. */
   public def &! (x : bool) : bool <: reflection.native, operator.precedence[70];
+
+  /** Non-short-circuiting xor. */
   public def ^! (x : bool) : bool <: reflection.native, operator.precedence[60];
+
+  /** Non-short-circuiting or. */
   public def |! (x : bool) : bool <: reflection.native, operator.precedence[50];
 
-  /* the standard semantics of this operator in any common language */
+  /** The standard semantics of this operator in any common language. */
   public def && (x : Block[bool]) : bool
          <: operator.precedence[40], operator.rightAssociative =
     if this x.eval() else this
 
-  /* the standard semantics of this operator in any common language */
+  /** The standard semantics of this operator in any common language. */
   public def || (x : Block[bool]) : bool
          <: operator.precedence[30], operator.rightAssociative =
     if this this else x.eval()
 
+  /** And-assign. */
   public type def &= (this : Ref[bool], v : bool) : bool
            <: operator.precedence[20], operator.rightAssociative {
     this = this &! v;
   }
+
+  /** Xor-assign. */
   public type def ^= (this : Ref[bool], v : bool) : bool
            <: operator.precedence[20], operator.rightAssociative {
     this = this ^! v;
   }
+
+  /** Or-assign. */
   public type def |= (this : Ref[bool], v : bool) : bool
            <: operator.precedence[20], operator.rightAssociative {
     this = this |! v;
   }
 
+  /** Short-circuiting and-assign. */
   public type def &&= (this : Ref[bool], v : Block[bool]) : bool
            <: operator.precedence[20], operator.rightAssociative {
     if this {this = v.eval()}; this
   }
+
+  /** Short-circuiting or-assign. */
   public type def ||= (this : Ref[bool], v : Block[bool]) : bool
            <: operator.precedence[20], operator.rightAssociative {
     if (!this) {this = v.eval()}; this
@@ -48,13 +65,15 @@ public type bool <: reflection.native {
   /**
    * Allow inserting the value into a StringReceiver
    *
-   * @note should be turned to implicit once Integer and Unsigned are converted
+   * @note
+   *   should be turned to implicit once Integer and Unsigned are converted
    *   by implicits, too.
    */
   public def show : _internal_.BoolShowOps <: inline =
     new _internal_.BoolShowOps(this);
 
-  // TODO type val unknown <: native; <- an unknown bool constant required to prevent immediate CT-evaluation of some test code
+  // TODO type val unknown <: native; <- an unknown bool constant required to
+  // prevent immediate CT-evaluation of some test code
 
   test "trivial cfg" {
     false || true
@@ -72,6 +91,7 @@ public type bool <: reflection.native {
   }
 }
 
+/** The type of a compile-time literal bool. */
 public
 type boolLiteral
   <: bool, reflection.Literal, reflection.CT, reflection.noVar, final;

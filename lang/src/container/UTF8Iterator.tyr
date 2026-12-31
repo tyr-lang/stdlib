@@ -2,7 +2,7 @@
  * An iterator transforming a character iterator on the fly into a UTF-8-encoded
  * byte iterator.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public class UTF8Iterator <: Iterator[byte] {
 
@@ -68,4 +68,3 @@ public class UTF8Iterator <: Iterator[byte] {
     }
   }
 }
-

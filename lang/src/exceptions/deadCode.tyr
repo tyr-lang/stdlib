@@ -3,18 +3,25 @@
  * intentionally not reachable and not passable. Reaching it is a fundamental
  * flaw.
  *
- * @note  DeadCode is an exception because life shows that architecture changes
+ * @note
+ *   DeadCode is an exception because life shows that architecture changes
  *   can turn former dead code life. Debugging this with an exception is a lot
  *   easier than going after whatever happens if the backend simply assumes that
  *   nothing is there resulting in random code execution.
  */
 public class DeadCode <: Fatal, final:
 
+/**
+ * Throw a DeadCode exception with a message.
+ */
 public
 type def - (this : Class[DeadCode], msg : String)
     <: inline, operator.precedence[1]
   = throw new DeadCode(msg)
 
+/**
+ * Throw a DeadCode exception without a message.
+ */
 public type def ! (this : Class[DeadCode]) <: inline, operator.postfix
   = throw new DeadCode
 

@@ -19,12 +19,14 @@ type OpaquePointer[Name : StringLiteral]
  * be constructed from pointer, i.e. also Ref and CRef which is highly unsafe in
  * general and should be avoided wherever possible.
  *
- * @note  This pointer cannot take part in Tyr's autodereference system. Hence,
- *  it offers no implicit conversion.
+ * @note
+ *   This pointer cannot take part in Tyr's autodereference system. Hence,
+ *   it offers no implicit conversion.
  *
- * TODO add arithmethics with C++-style semantics that make it relative to the
- *  size of T once that size is available in the frontend. If it is really
- *  required to implement this, it could also be native and done in the backend.
+ * @todo
+ *   add arithmethics with C++-style semantics that make it relative to the
+ *   size of T once that size is available in the frontend. If it is really
+ *   required to implement this, it could also be native and done in the backend.
  */
 public
 type CPointer[T : Type[_]] <: observablePointer, reflection.native {
@@ -47,11 +49,13 @@ type CPointer[T : Type[_]] <: observablePointer, reflection.native {
  *
  * Further, it is used to type C APIs with structs that have Tyr equivalents.
  *
- * @note  At first glance, it might be surprising that this is called pointer
- *  instead of object. But, in fact, malloc creates new valid pointers and free
- *  ends their validity, i.e. lifetime.
+ * @note
+ *   At first glance, it might be surprising that this is called pointer
+ *   instead of object. But, in fact, malloc creates new valid pointers and free
+ *   ends their validity, i.e. lifetime.
  *
- * @TODO there should be a ConstantHeapPointer converting to CRef once we have it
+ * @todo
+ *   there should be a ConstantHeapPointer converting to CRef once we have it
  */
 public
 type HeapPointer[T : Type[any]]
@@ -72,12 +76,14 @@ type HeapPointer[T : Type[any]]
    *
    * if T defines delete, it will be called
    *
-   * @note will reset the target var to null
+   * @note
+   *   will reset the target var to null
    */
   public delete <: reflection.native;
 
   // TODO it might be requiredto have a def free <: consumed bypassing T's delete
-  // note to self: free should also work on values and have the semantics that they are just invalidated
+  // note to self: free should also work on values and have the semantics that
+  // they are just invalidated
 
   /**
    * For valid non-null pointers, this is an identity conversion.
@@ -87,6 +93,7 @@ type HeapPointer[T : Type[any]]
   public def toRef : Ref[T] <: reflection.native;
 
   // TODO this should be native and it should have a placement realization;
-  // sleipnir should realize native functions with placement realizations by translating the placement target instead
+  // sleipnir should realize native functions with placement realizations by
+  // translating the placement target instead
   public def implicit : Ref[T] <: inline = toRef()
 }

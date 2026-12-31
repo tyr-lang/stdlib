@@ -7,7 +7,8 @@
  * StringReceiver is the abstract base of all such classes and makes no
  * assumptions about buffering and flushing.
  *
- * @note making it an abstract class is a concious performance decision. In many
+ * @note
+ *   making it an abstract class is a concious performance decision. In many
  *   cases, this can mean that the underlying buffer or output provides the
  *   receiver as a proxy.
  */
@@ -19,7 +20,8 @@ public class StringReceiver <: abstract {
    * Provide a format to the next target added to the stream.
    * Semantics of the format are specific to the next target.
    *
-   * @note  the format provided by # is consumed by the next call and must,
+   * @note
+   *   the format provided by # is consumed by the next call and must,
    *   hence, be added on each subsequent call if it should apply there, too.
    */
   public def # (format : StringLiteral) : this.type <: final {
@@ -51,7 +53,8 @@ public class StringReceiver <: abstract {
    * If targets overestimate the actual bytes writenn, receivers are expected
    * to behave efficiently and gracefully.
    *
-   * @note  calling this must not result in observable side-effects wrt. the
+   * @note
+   *   calling this must not result in observable side-effects wrt. the
    *   received string.
    */
   public def hintBytes(size : index_t) : void;
@@ -64,12 +67,15 @@ public class StringReceiver <: abstract {
   /**
    * Allow a target to put an array of characters into the receiver.
    *
-   * @note  The bytes provided by str can become invalid immediately after
+   * @note
+   *   The bytes provided by str can become invalid immediately after
    *   the call.
    *
-   * @note  str must not be null
+   * @note
+   *   str must not be null
    *
-   * @note  A receiver must expect str to be empty
+   * @note
+   *   A receiver must expect str to be empty
    */
   public def put(str : SolidStringView) : void;
 }
@@ -81,7 +87,8 @@ public interface StringReceiverTarget {
   /**
    * Insert this into sr. Called by StringReceiver.+
    *
-   * @note format is null if no format is set
+   * @note
+   *   format is null if no format is set
    */
   protected private[StringReceiver]
   def insert(format : StringLiteral, sr : StringReceiver) : void;

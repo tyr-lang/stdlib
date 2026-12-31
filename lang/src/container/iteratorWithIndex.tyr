@@ -1,14 +1,17 @@
 /**
  * An iterator that counts the index of the returned element.
  *
- * @note The semantics of the public API is that of Iterator
+ * @note
+ *   The semantics of the public API is that of Iterator
  *
- * @note The argument iterators are deleted when they run empty or when this is
- *       deleted.
+ * @note
+ *   The argument iterators are deleted when they run empty or when this is
+ *   deleted.
  *
- * @note The iterator wraps the other iterator.
+ * @note
+ *   The iterator wraps the other iterator.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public class IteratorWithIndex[T : Type[any]] <: Iterator[Pair[size_t, T]] {
 

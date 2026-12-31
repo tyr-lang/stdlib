@@ -1,11 +1,14 @@
 /**
  * The general floating point type.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  *
- * @note for now, supported values of n are just 32 and 64
+ * @note
+ *   for now, supported values of n are just 32 and 64
  *
- * @note we deviate from our naming scheme, because float is a very common name for Float[32]
+ * @note
+ *   we deviate from our naming scheme, because float is a very common name
+ *   for Float[32]
  */
 public type Float[Size : IntegerLiteral[32]] <: reflection.native {
 
@@ -20,7 +23,8 @@ public type Float[Size : IntegerLiteral[32]] <: reflection.native {
         <: reflection.native, operator.precedence[120];
   /**
    * extension of mod to Floats: this - (this / x).floor() * x
-   * @note this has been taken from Lua 5.1
+   * @note
+   *   this has been taken from Lua 5.1
    */
   public def % (x : Float[Size]) : Float[Size]
         <: reflection.native, operator.precedence[120];
@@ -88,7 +92,8 @@ public type Float[Size : IntegerLiteral[32]] <: reflection.native {
            <: reflection.native;
 
   /**
-   * @return this * m + a
+   * @return
+   *   this * m + a
    */
   public
   type def fma (this : Float[Size], m : Float[Size], a : Float[Size])
@@ -113,4 +118,3 @@ type FloatLiteral[Size : IntegerLiteral[32]]
 // common Float names
 public type float  := Float[32];
 public type double := Float[64];
-

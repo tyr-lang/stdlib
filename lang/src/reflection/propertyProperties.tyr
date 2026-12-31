@@ -1,24 +1,25 @@
 /**
  * The base of properties of properties.
  *
- * @note  It is an error to use a property property on a non-property definition
- *        directly.
+ * @note
+ *   It is an error to use a property property on a non-property definition
+ *   directly.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 property PropertyProperty <: BaseProperty;
 
 /**
  * This property is inherited from super types and classes.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public property InheritedFromParentProperty <: TypeProperty, PropertyProperty;
 
 /**
  * This property is inherited from all super types, classes and interfaces.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public property InheritedFromAllProperty <: TypeProperty, PropertyProperty;
 
@@ -31,6 +32,6 @@ private property ImpliesBaseProperty <: PropertyProperty;
 /**
  * This property is inherited from all super types, classes and interfaces.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public property ImpliesProperty[P : BaseProperty] <: ImpliesBaseProperty;

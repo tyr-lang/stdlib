@@ -1,7 +1,7 @@
 /**
  * An array that knows its size and type.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public class Array[T : Type[any]] <: IndexedSeq[T] {
   public val length : size_t;
@@ -58,8 +58,9 @@ public class Array[T : Type[any]] <: IndexedSeq[T] {
   }
 
   /**
-   * @note this has been explicitly inherited from Iterable to make a point wrt.
-   *  optimizability; we could also implement it without iterator
+   * @note
+   *   this has been explicitly inherited from Iterable to make a point wrt.
+   *   optimizability; we could also implement it without iterator
    */
   public
   def fold (initial : T,

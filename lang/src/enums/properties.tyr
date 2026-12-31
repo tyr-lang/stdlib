@@ -10,15 +10,18 @@
  * Also, the enum will implicitly inherit FlagSetOps providing shorthand
  * operations for that specific enum.
  *
- * @note  The base type must be Unsigned and the implicit base type is an
+ * @note
+ *   The base type must be Unsigned and the implicit base type is an
  *   unsigned that is just big enough to hold the largest flag. Hence, comparing
  *   values with unsigned literals should be avoided.
  *
- * @note  If no implicit base type is set, the literal type for explicit values
+ * @note
+ *   If no implicit base type is set, the literal type for explicit values
  *   is still IntegerLiteral[32]. This is because the implicit base type in this
  *   case can only be computed after evaluating explicit values.
  *
- * @todo 0.9  If we introduce unsized literals, we should change the literal
+ * @todo 0.9
+ *   If we introduce unsized literals, we should change the literal
  *   type to unsized here.
  */
 public property flagSet <: reflection.TypeProperty;

@@ -1,9 +1,10 @@
 /**
  * The general integer type. This is a signed integer type of n bits.
  *
- * @note the cyclic elaboration error for size is handled by the compiler
+ * @note
+ *   the cyclic elaboration error for size is handled by the compiler
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public
 type Integer[Size : IntegerLiteral[32]]
@@ -23,8 +24,10 @@ type Integer[Size : IntegerLiteral[32]]
   public type def -- (this : Ref[Integer[Size]]) : Integer[Size]
               <: reflection.native, operator.precedence[210];
 
-  public def - : Integer[Size] <: reflection.native, reflection.CT, operator.precedence[200];
-  public def ~ : Integer[Size] <: reflection.native, reflection.CT, operator.precedence[200];
+  public def - : Integer[Size]
+       <: reflection.native, reflection.CT, operator.precedence[200];
+  public def ~ : Integer[Size]
+       <: reflection.native, reflection.CT, operator.precedence[200];
 
   public def * (x : Integer[Size]) : Integer[Size]
          <: reflection.native, reflection.CT, operator.precedence[120];
@@ -44,24 +47,27 @@ type Integer[Size : IntegerLiteral[32]]
          <: reflection.native, reflection.CT, operator.precedence[100];
 
   /**
-   * @note in contrast to C, we do not have to assign one precedence to all
-   * incarnations of an operator symbol. Hence, we fix Cs historical errors.
+   * @note
+   *   in contrast to C, we do not have to assign one precedence to all
+   *   incarnations of an operator symbol. Hence, we fix Cs historical errors.
    */
   public
   def & (x : Integer[Size]) : Integer[Size]
         <: reflection.native, reflection.CT, operator.precedence[97];
 
   /**
-   * @note in contrast to C, we do not have to assign one precedence to all
-   * incarnations of an operator symbol. Hence, we fix Cs historical errors.
+   * @note
+   *   in contrast to C, we do not have to assign one precedence to all
+   *   incarnations of an operator symbol. Hence, we fix Cs historical errors.
    */
   public
   def ^ (x : Integer[Size]) : Integer[Size]
         <: reflection.native, reflection.CT, operator.precedence[95];
 
   /**
-   * @note in contrast to C, we do not have to assign one precedence to all
-   * incarnations of an operator symbol. Hence, we fix Cs historical errors.
+   * @note
+   *   in contrast to C, we do not have to assign one precedence to all
+   *   incarnations of an operator symbol. Hence, we fix Cs historical errors.
    */
   public
   def | (x : Integer[Size]) : Integer[Size]
@@ -140,7 +146,8 @@ type Integer[Size : IntegerLiteral[32]]
   /**
    * Transform the value to an unsigned integer.
    *
-   * @note this is a nop
+   * @note
+   *   this is a nop
    */
   public def unsign : Unsigned[Size] <: reflection.native, reflection.CT;
 
@@ -164,7 +171,8 @@ type Integer[Size : IntegerLiteral[32]]
   /**
    * Allow inserting the value into a StringReceiver
    *
-   * @note the necessity to call this explicitly should eventually be removed
+   * @note
+   *   the necessity to call this explicitly should eventually be removed
    *   with a type interface and a respective template-inference-enabled insert
    *   or conversion operator or function
    */
@@ -177,9 +185,10 @@ type Integer[Size : IntegerLiteral[32]]
  * This type is used to allow compile-time type modifications with integer
  * arguments such as the integer type itself.
  *
- * @note the cyclic elaboration error for size is handled by the compiler
+ * @note
+ *   the cyclic elaboration error for size is handled by the compiler
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public type IntegerLiteral[Size : IntegerLiteral[32]]
       <: Integer[Size], reflection.Literal,
@@ -197,4 +206,3 @@ public type IntegerLiteral[Size : IntegerLiteral[32]]
 public type short := Integer[16];
 public type int   := Integer[32];
 public type long  := Integer[64];
-

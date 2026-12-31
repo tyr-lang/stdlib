@@ -3,5 +3,6 @@
  * throwables.
  */
 public class Exception <: exceptions.Throwable {
-  override def message = "some exception"
+  /** Returns a message indicating no specific reason was provided. */
+  override def message = "unspecified reason"
 }

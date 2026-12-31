@@ -5,9 +5,11 @@
  * Exceptions can be allocated and passed around but, once thrown, they will
  * be deleted when handling them stops regardless of escaping.
  *
- * TODO 0.8 check what is really used and delete all the rest again
+ * @todo 0.8
+ *   check what is really used and delete all the rest again
  *
- * @note  The current exception handling is implemented on top of C++ exception
+ * @note
+ *   The current exception handling is implemented on top of C++ exception
  *   handling. This is not really efficient and also not entirely correct
  *   regarding corner cases. Eventually, we need to implement Tyr exceptions on
  *   top of the Exception ABI. A consequence of this is that there is currently
@@ -18,9 +20,11 @@ class Throwable <: abstract {
   /**
    * A linked list of suppressed exceptions.
    *
-   * @note  if you create a cycle here, the program might crash eventually
+   * @note
+   *   if you create a cycle here, the program might crash eventually
    *
-   * @note  throwing a suppressed exception is an error (TODO 0.8 ???)
+   * @note
+   *   throwing a suppressed exception is an error (TODO 0.8 ???)
    */
   public var suppressed : Throwable;
 
@@ -63,17 +67,21 @@ class Throwable <: abstract {
   /**
    * Throw this exceptions.
    *
-   * @throws NullAccess  if null == this
+   * @throws NullAccess
+   *   if null == this
    *
-   * @note  this must be a fresh not null exception that is deleted once caught
+   * @note
+   *   this must be a fresh not null exception that is deleted once caught
    *
-   * @note  throwing exceptions that have been caught or suppressed is forbidden
+   * @note
+   *   throwing exceptions that have been caught or suppressed is forbidden
    *
-   * @note  Anything about exception handling is expensive. So, performing
+   * @note
+   *   Anything about exception handling is expensive. So, performing
    *   checks really isn't an issue.
    *
-   * @suppressCompilerMessage W_OOP_UNLIKELY_CAST  the cast converts between C
-   *   and tyr types
+   * @suppressCompilerMessage W_OOP_UNLIKELY_CAST
+   *   the cast converts between C and tyr types
    */
   private
   type def `throw`(this : Throwable) : WillThrow <: final,
@@ -108,10 +116,12 @@ class Throwable <: abstract {
   /**
    * Suppress the thrown exception and return the survivor.
    *
-   * @note  if the current exception is Fatal, the current exception stays and
-   *  thrown is suppressed instead, even if it is also Fatal
+   * @note
+   *   if the current exception is Fatal, the current exception stays and
+   *   thrown is suppressed instead, even if it is also Fatal
    *
-   * @note  returns null if both are null
+   * @note
+   *   returns null if both are null
    */
   private
   type def suppress(this : Throwable, thrown : Throwable) : Throwable <: final {
@@ -145,32 +155,32 @@ class Throwable <: abstract {
   //   return new ForeignException
   // }
 
-  /** declare i8* @__cxa_allocate_exception(i64) */
+  /** declare `i8* @__cxa_allocate_exception(i64)` */
   private
   type def __cxa_allocate_exception(size : long) : cxaException
     extern cxa.__cxa_allocate_exception;
 
-  /** declare void __cxa_free_exception(void *thrown_object) */
+  /** declare `void __cxa_free_exception(void *thrown_object)` */
   private
   type def __cxa_free_exception(exV : cxaException) : void
     extern cxa.__cxa_free_exception;
 
-  /** declare i8* @__cxa_begin_catch(i8*) */
+  /** declare `i8* @__cxa_begin_catch(i8*)` */
   private
   type def __cxa_begin_catch(exV : observablePointer) : observablePointer
     extern cxa.__cxa_begin_catch;
 
-  /** declare void @__cxa_end_catch() */
+  /** declare `void @__cxa_end_catch()` */
   private
   type def __cxa_end_catch() : void
     extern cxa.__cxa_end_catch;
 
-  /** declare i8* @__cxa_current_primary_exception() */
+  /** declare `i8* @__cxa_current_primary_exception()` */
   private
   type def __cxa_current_primary_exception() : cxaException
     extern cxa.__cxa_current_primary_exception;
 
-  /** declare void @__cxa_throw(i8*, i8*, i8*) */
+  /** declare `void @__cxa_throw(i8*, i8*, i8*)` */
   private
   type def __cxa_throw(
     e : cxaException,
@@ -180,7 +190,7 @@ class Throwable <: abstract {
     : WillThrow
     extern cxa.__cxa_throw;
 
-  /** declare void @__cxa_rethrow() */
+  /** declare `void @__cxa_rethrow()` */
   private
   type def __cxa_rethrow() : WillThrow
     extern cxa.__cxa_rethrow;

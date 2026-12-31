@@ -4,33 +4,39 @@
  *
  * Furthermore, there are two rules originating from mutable state:
  *
- * - consistent: for any mutable value x : T, x.hash() returns identical values 
+ * - consistent: for any mutable value x : T, x.hash() returns identical values
  * irrespective of the number of invocations or modifications of x
  * - total: an invocation of equals must terminate and return either true or false
  *
  * The latter two are also required by users of EQRs to provide a consistent
  * behaviour.
  *
- * @note we do not use math syntax (i.e. ~), as this conflicts with common
- * negation on integers.
+ * @note
+ *   we do not use math syntax (i.e. ~), as this conflicts with common
+ *   negation on integers.
  *
- * @note in contrast to other languages, a user is not expected to perform an
- * identity check first. The identity check has to be performed by the EQR
- * implementation if desired.
+ * @note
+ *   in contrast to other languages, a user is not expected to perform an
+ *   identity check first. The identity check has to be performed by the EQR
+ *   implementation if desired.
  */
 public interface Hash[T : Type[any]] <: any, EQR[T] {
+  /** Compute hash code for value. */
   public class def hash(value : T) : hashCode;
 }
 
+/** Hash codes are 64bit unsigned to allow large hash containers. */
 public type hashCode := Unsigned[64];
 
 /**
  * The minimal Hash i.e. bitcasting to hashCode.
  *
- * @note Using this hash for values larger than hashCode such as raw strings may
- * not be a viable solution.
+ * @note
+ *   Using this hash for values larger than hashCode such as raw strings may
+ *   not be a viable solution.
  */
 public type IdentityHash[T : Type[any]] <: MinEQR[T], Hash[T] {
+  /** Bitcast value to hashCode. */
   override type def hash(value : T) : hashCode = hashCode !! value;
 }
 
@@ -43,7 +49,8 @@ public type IdentityHash[T : Type[any]] <: MinEQR[T], Hash[T] {
  * hierarchy below T should be sealed and all redefinitions of eq should be
  * aware of each other.
  *
- * @note the hash code of null is 0 to be consistent with IdentityHash
+ * @note
+ *   the hash code of null is 0 to be consistent with IdentityHash
  *//* TODO blocker 0.9 (see InheritedEQR)
 interface InheritedHash[T : Class] <: Object, InheritedEQR[T] {
   /**
@@ -54,7 +61,9 @@ interface InheritedHash[T : Class] <: Object, InheritedEQR[T] {
 
   /**
    * Perform the required null-check.
-   * @todo Requires the type checker to realize that instances of T : Class are at least Objects
+   * @todo
+   *   Requires the type checker to realize that instances of T : Class are at
+   *   least Objects
    * /
   type def hash(this : InheritedHash[T]) : hashCode {
     if(null == this)

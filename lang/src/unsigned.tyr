@@ -1,7 +1,7 @@
 /**
  * This is the unsigned integer type of n bits.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public
 type Unsigned[Size : IntegerLiteral[32]]
@@ -36,20 +36,23 @@ type Unsigned[Size : IntegerLiteral[32]]
          <: reflection.native, reflection.CT, operator.precedence[100];
 
   /**
-   * @note in contrast to C, we do not have to assign one precedence to all
-   * incarnations of an operator symbol. Hence, we fix C's historical errors.
+   * @note
+   *   in contrast to C, we do not have to assign one precedence to all
+   *   incarnations of an operator symbol. Hence, we fix C's historical errors.
    */
   public def & (x : Unsigned[Size]) : Unsigned[Size]
          <: reflection.native, reflection.CT, operator.precedence[97];
   /**
-   * @note in contrast to C, we do not have to assign one precedence to all
-   * incarnations of an operator symbol. Hence, we fix C's historical errors.
+   * @note
+   *   in contrast to C, we do not have to assign one precedence to all
+   *   incarnations of an operator symbol. Hence, we fix C's historical errors.
    */
   public def ^ (x : Unsigned[Size]) : Unsigned[Size]
          <: reflection.native, reflection.CT, operator.precedence[95];
   /**
-   * @note in contrast to C, we do not have to assign one precedence to all
-   * incarnations of an operator symbol. Hence, we fix C's historical errors.
+   * @note
+   *   in contrast to C, we do not have to assign one precedence to all
+   *   incarnations of an operator symbol. Hence, we fix C's historical errors.
    */
   public def | (x : Unsigned[Size]) : Unsigned[Size]
          <: reflection.native, reflection.CT, operator.precedence[93];
@@ -139,7 +142,8 @@ type Unsigned[Size : IntegerLiteral[32]]
   /**
    * Transform the value to a signed integer.
    *
-   * @note this is a nop
+   * @note
+   *   this is a nop
    */
   public def sign : Integer[Size] <: reflection.native, reflection.CT;
 
@@ -151,7 +155,8 @@ type Unsigned[Size : IntegerLiteral[32]]
   /**
    * Allow inserting the value into a StringReceiver
    *
-   * @note the necessity to call this explicitly should eventually be removed
+   * @note
+   *   the necessity to call this explicitly should eventually be removed
    *   with a type interface and a respective template-inference-enabled insert
    *   or conversion operator or function
    */
@@ -165,7 +170,7 @@ type Unsigned[Size : IntegerLiteral[32]]
  * arguments.
  * The type is part of the type theory and can serve as a type argument.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public
 type UnsignedLiteral[Size : IntegerLiteral[32]]

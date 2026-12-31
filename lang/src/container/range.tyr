@@ -1,7 +1,7 @@
 /**
  * Helper class to create common range iterators.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public type range {
 
@@ -20,7 +20,7 @@ public type range {
  * Step over integers until the last value which is inclusive. Increment by one
  * on each step.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public class IntRangeIterator[Size : IntegerLiteral[32] = 32]
      <: Iterator[Integer[Size]]{

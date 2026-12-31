@@ -1,16 +1,19 @@
 /**
  * Contains functions used by test code generation.
  *
- * @note  needs to be public to escape garbage collection
+ * @note
+ *   needs to be public to escape garbage collection
  *
- * @note  this class is not considered public API and might get removed without
+ * @note
+ *   this class is not considered public API and might get removed without
  *   further notice
  */
 public
 type __testExceptionHandler:
 
 /**
- * @note  block is NoReturn since it is completed at this point
+ * @note
+ *   block is NoReturn since it is completed at this point
  */
 private
 type def expectException[expected : Class[exceptions.Throwable]](
@@ -33,7 +36,8 @@ type def passTest : NoReturn <: native;
 
 
 /**
- * @note  block is NoReturn since it is completed at this point
+ * @note
+ *   block is NoReturn since it is completed at this point
  */
 private
 type def skipOnException[expected : Class[exceptions.Throwable]](

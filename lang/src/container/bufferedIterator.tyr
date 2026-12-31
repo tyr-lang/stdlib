@@ -2,12 +2,14 @@
  * A buffered iterator, i.e. an iterator that bufferes the head of another
  * iterator allowing to access it multiple times.
  *
- * @note The semantics of the public API is that of Iterator.
+ * @note
+ *   The semantics of the public API is that of Iterator.
  *
- * @note The argument iterators are deleted when they run empty or when this is
- *       deleted.
+ * @note
+ *   The argument iterators are deleted when they run empty or when this is
+ *   deleted.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public
 class BufferedIterator[T : Type[any]] <: Iterator[T], iterator.WithPeek[T] {
@@ -20,7 +22,8 @@ class BufferedIterator[T : Type[any]] <: Iterator[T], iterator.WithPeek[T] {
   /**
    * The current first element.
    *
-   * @inv head is valid iff hasNext()
+   * @inv
+   *   head is valid iff hasNext()
    */
   private var head : T;
 

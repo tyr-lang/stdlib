@@ -5,10 +5,15 @@
  */
 public
 type Pair[L : Type[_], R : Type[_]] {
+  /** Left element. */
   public var left : L;
+
+  /** Right element. */
   public var right : R;
 
+  /** Create a pair. */
   public new (left := left : L, right := right : R);
 
+  /** New pair with swapped elements. */
   public def swap() = new Pair[R, L](right, left)
 }

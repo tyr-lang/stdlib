@@ -1,11 +1,14 @@
 /**
  * Trying to access unmapped virtual memory.
  *
- * @note  null should be signaled by creating a null access
+ * @note
+ *   null should be signaled by creating a null access
  *
- * @todo  this class should be created by a factory ensuring correct allocation
+ * @todo
+ *   this class should be created by a factory ensuring correct allocation
  *
- * @todo  this class should hold the target pointer and print it in its message
+ * @todo
+ *   this class should hold the target pointer and print it in its message
  *   this might require InvalidPointerAcess to be another subclass and segfault
  *   to be abstract
  */

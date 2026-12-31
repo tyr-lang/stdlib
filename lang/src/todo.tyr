@@ -6,10 +6,16 @@
  */
 public class TODO <: exceptions.Fatal, final:
 
+/**
+ * Throw a TODO exception with a message.
+ */
 public
 type def - (this : Class[TODO], msg : String) <: inline, operator.precedence[1]
   = throw new TODO(msg)
 
+/**
+ * Throw a TODO exception without a message.
+ */
 public type def ! (this : Class[TODO]) <: inline, operator.postfix
   = throw new TODO
 

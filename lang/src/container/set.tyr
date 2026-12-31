@@ -27,9 +27,11 @@ class Set[T : Type[_], EQ : def(T, T) : bool = MinEQR[T].equals]
   /**
    * Check if v is contained in this set. If it is not, insert it.
    *
-   * @return true if set has been modified
+   * @return
+   *   true if set has been modified
    *
-   * @post this(v)
+   * @post
+   *   this(v)
    */
   public def add(v : T) : bool;
   public type def += (this : Set[T, EQ], v : T) : bool <: inline = add(v);
@@ -37,9 +39,11 @@ class Set[T : Type[_], EQ : def(T, T) : bool = MinEQR[T].equals]
   /**
    * Check if all vs are contained in this set. Add each that is not.
    *
-   * @return true if set has been modified
+   * @return
+   *   true if set has been modified
    *
-   * @post this(v)
+   * @post
+   *   this(v)
    */
   public def addAll(vs : Iterable[T]) : bool {
     var modified = false
@@ -55,9 +59,11 @@ class Set[T : Type[_], EQ : def(T, T) : bool = MinEQR[T].equals]
   /**
    * Check if v is contained in this set. If it is, remove it.
    *
-   * @return true if set has been modified
+   * @return
+   *   true if set has been modified
    *
-   * @post !this(v)
+   * @post
+   *   !this(v)
    */
   public def remove(v : T) : bool;
   public type def -= (this : Set[T, EQ], v : T) : bool <: inline = remove(v);
@@ -65,9 +71,11 @@ class Set[T : Type[_], EQ : def(T, T) : bool = MinEQR[T].equals]
   /**
    * Check if vs are contained in this set. Remove each that is.
    *
-   * @return true if set has been modified
+   * @return
+   *   true if set has been modified
    *
-   * @post ∀ v in vs. !this(v)
+   * @post
+   *   ∀ v in vs. !this(v)
    */
   public def removeAll(vs : Iterable[T]) : bool {
     var modified = false

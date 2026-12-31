@@ -2,10 +2,14 @@
  * An iterator that is always empty.
  */
 public class EmptyIterator[+T : Type[_]] <: Iterator[T], mem.eternal {
+  /** Stateless singleton; always returns the same empty iterator. */
   public type val get = new EmptyIterator[T]
 
   private new;
 
+  /** Always false. */
   override def hasNext = false
+
+  /** Always null. */
   override def next : T := null
 }

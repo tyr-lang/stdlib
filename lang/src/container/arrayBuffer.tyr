@@ -1,13 +1,14 @@
 /**
  * An array-backed buffer that knows its size and can be resized.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public class ArrayBuffer[T : Type[any]] <: IndexedSeq[T] {
   /**
    * The number of valid elements in the buffer.
    *
-   * @inv length <= capacity
+   * @inv
+   *   length <= capacity
    */
   private var length : size_t;
 
@@ -24,7 +25,8 @@ public class ArrayBuffer[T : Type[any]] <: IndexedSeq[T] {
   /**
    * Create a new array buffer.
    *
-   * @param size the initial capacity of the buffer.
+   * @param size
+   *   the initial capacity of the buffer.
    */
   public new (size : index_t = 8) {
     length = 0U
@@ -52,7 +54,8 @@ public class ArrayBuffer[T : Type[any]] <: IndexedSeq[T] {
   /**
    * Access element without checking if it exists
    *
-   * @note  the returned Ref is only valid until the next call to any
+   * @note
+   *   the returned Ref is only valid until the next call to any
    *   function on this
    */
   public def apply(index : index_t) : Ref[T] = data(index.unpack)
@@ -161,7 +164,8 @@ public class ArrayBuffer[T : Type[any]] <: IndexedSeq[T] {
   /**
    * Remove all elements that satisfy the argument predicate
    *
-   * @return the number of removed elements
+   * @return
+   *   the number of removed elements
    */
   public def removeIf(x : BlockParameter[T], predicate : Block[bool]) : size_t {
     var read = 0U
@@ -202,10 +206,12 @@ public class ArrayBuffer[T : Type[any]] <: IndexedSeq[T] {
   /**
    * Remove all elements that satisfy the argument predicate
    *
-   * @note  the buffer is modified during the runtime of the binder. Only
+   * @note
+   *   the buffer is modified during the runtime of the binder. Only
    *   elements after including index are still valid.
    *
-   * @return  the number of removed elements
+   * @return
+   *   the number of removed elements
    */
   public
   def removeIf(x : BlockParameter[T], index : BlockParameter[size_t],
@@ -286,8 +292,9 @@ public class ArrayBuffer[T : Type[any]] <: IndexedSeq[T] {
   /**
    * If capacity/3 > after, release elements to hold at most after elements.
    *
-   * @note will keep 8 elements; if releasing them as well is a good idea, the
-   *       user has to call trimToSize explicitly
+   * @note
+   *   will keep 8 elements; if releasing them as well is a good idea, the
+   *   user has to call trimToSize explicitly
    */
   private type def shrink(this: ArrayBuffer[T], after : size_t) : void {
     if(capacity / 3U > after)
@@ -298,8 +305,10 @@ public class ArrayBuffer[T : Type[any]] <: IndexedSeq[T] {
    * Calculate a new capacity and replace data by copying all elements to a new
    * array.
    *
-   * @pre length < after
-   * @post if exact capacity == after
+   * @pre
+   *   length < after
+   * @post
+   *   if exact capacity == after
    */
   private type def resize(this: ArrayBuffer[T], after : size_t) : void {
     if(after == capacity)

@@ -5,12 +5,18 @@ with iterator.SingleElementIterator
  * An option contains one or zero elements.
  */
 public class Option[+T : Type[_]] <: Seq[T], abstract {
+  /** Wrap a value. */
   public type def some(x : T) <: mem.make = new Some[T](x)
+
+  /** Stateless empty option. */
   public type def none(x : T) = None[T].get
 }
 
 class Some[+T : Type[_]] <: Option[T] {
+  /** The wrapped value. */
   val x : T
+
+  /** Wraps argument. */
   new(x := x : T);
 
   override def size = 1U
@@ -18,6 +24,7 @@ class Some[+T : Type[_]] <: Option[T] {
 }
 
 class None[+T : Type[_]] <: Option[T], mem.eternal {
+  /** Stateless shared singleton instance. */
   public type val get = new None[T]
 
   private new;

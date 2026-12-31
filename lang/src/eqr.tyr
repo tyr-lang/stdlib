@@ -4,7 +4,8 @@
  *
  * - reflexive: for any value x : T, x.equals(x) must return true
  * - symmetric: for any values x : T and y : T, x.equals(y) == y.equals(x)
- * - transitive: for any values x : T, y : T, and z : T, x.equals(y) & y.equals(z) implies x.equals(z)
+ * - transitive: for any values x : T, y : T, and z : T,
+ *   x.equals(y) & y.equals(z) implies x.equals(z)
  *
  * Furthermore, there are two rules originating from mutable state:
  *
@@ -15,21 +16,25 @@
  * The latter two are usually required to by users of EQRs to provide a consistent
  * behaviour.
  *
- * @note we do not use math syntax (i.e. ~), as this conflicts with common
- * negation on integers.
+ * @note
+ *   we do not use math syntax (i.e. ~), as this conflicts with common
+ *   negation on integers.
  *
- * @note to self: we still could use ~~ for inherited eqr
+ * @note
+ *   to self: we still could use ~~ for inherited eqr
  *
- * @note  In contrast to other languages, a user is not expected to perform an
- *  identity check first. The identity check has to be performed by the EQR
- *  implementation if desired.
+ * @note
+ *   In contrast to other languages, a user is not expected to perform an
+ *   identity check first. The identity check has to be performed by the EQR
+ *   implementation if desired.
  */
 public interface EQR[T : Type[any]] <: any {
   /**
    * equals is stateless.
    *
-   * @note a class def on a type interface is the promise of a static function
-   *       existing in the implementing type (this comment is to be deleted)
+   * @note
+   *   a class def on a type interface is the promise of a static function
+   *   existing in the implementing type (this comment is to be deleted)
    */
   public class def equals (left : T, right : T) : bool;
 }
@@ -51,10 +56,18 @@ public type MinEQR[T : Type[any]] <: any, EQR[T] {
  */
 public interface EQOps[T : Type[any], E : EQR[T]] <: any {
 
+  /**
+   * @return
+   *   !E.equals(left, right)
+   */
   type def != (left : T, right : T) : bool
               <: inline, operator.precedence[80]
               = !E.equals(left, right)
 
+  /**
+   * @return
+   *   E.equals(left, right)
+   */
   type def == (left : T, right : T) : bool
               <: inline, operator.precedence[80]
               = E.equals(left, right)
@@ -83,7 +96,9 @@ interface InheritedEQR[T : Class[T]] <: Object, EQR[T] {
 
   /**
    * Perform the required null-check and reordering to work with null.equals(v).
-   * @todo Requires the type checker to realize that instances of T : Class are at least Objects
+   * @todo
+   *   Requires the type checker to realize that instances of T : Class are at
+   *   least Objects
    * /
   override
   type def equals (left : T, right : T) : bool {

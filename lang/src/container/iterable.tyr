@@ -6,9 +6,10 @@
  * versions in concrete classes. Hence, try to tell the compiler which kind of
  * container you are currently using.
  *
- * @note This class is a view. As such it is covariant but offers no update.
+ * @note
+ *   This class is a view. As such it is covariant but offers no update.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 // TODO type interface IterableOnce
 public class Iterable[+T : Type[any]] <: abstract {

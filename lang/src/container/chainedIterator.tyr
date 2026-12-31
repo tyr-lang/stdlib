@@ -2,16 +2,19 @@
  * A chained iterator, i.e. an iterator combining two other iterators exposing
  * the combined elements as if it were a single iterator.
  *
- * @note Although chained iterators are currently implemented as linked list, 
- *       there is explicitly no contract on the internal representation of the
- *       chain.
+ * @note
+ *   Although chained iterators are currently implemented as linked list,
+ *   there is explicitly no contract on the internal representation of the
+ *   chain.
  *
- * @note The semantics of the public API is that of Iterator
+ * @note
+ *   The semantics of the public API is that of Iterator
  *
- * @note The argument iterators are deleted when they run empty or when this is
- *       deleted.
+ * @note
+ *   The argument iterators are deleted when they run empty or when this is
+ *   deleted.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public class ChainedIterator[T : Type[any]] <: Iterator[T] {
 
@@ -28,11 +31,14 @@ public class ChainedIterator[T : Type[any]] <: Iterator[T] {
    * Chain to iterators. If one of them is empty while chaining, the other is
    * returned and the empty iterator is deleted.
    *
-   * @note Ownership of both iterators is transfered to the result
+   * @note
+   *   Ownership of both iterators is transfered to the result
    *
-   * @note In consequence, it is not allowed to pass the same iterator twice
+   * @note
+   *   In consequence, it is not allowed to pass the same iterator twice
    *
-   * @note In consequence, it is not allowed to pass null
+   * @note
+   *   In consequence, it is not allowed to pass null
    */
   type def apply(left : Iterator[T], right : Iterator[T]) : Iterator[T] {
     if (left.hasNext()) {

@@ -4,14 +4,16 @@
  * Using invalid codepoints has undefined semantics.
  * The same holds for codepoints not assigned in a supported unicode standard.
  *
- * @note Semantics of codepoints and operations on them will be provided by
- *       tyr.text because the required code and mapping tables would blow up
- *       tyr.lang too much.
+ * @note
+ *   Semantics of codepoints and operations on them will be provided by
+ *   tyr.text because the required code and mapping tables would blow up
+ *   tyr.lang too much.
  *
- * @author Timm Felden
+ * @author  Timm Felden
  */
 public type character <: Unsigned[21] {
 
+  /** Convert to signed int. */
   public def toInt <: inline = resize[32]().sign()
 
   /**
@@ -24,4 +26,5 @@ public type character <: Unsigned[21] {
       else 4U
 }
 
+/** The type of a compile-time literal character. */
 public type characterLiteral <: character, reflection.CT, reflection.noVar;
